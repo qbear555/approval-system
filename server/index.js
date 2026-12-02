@@ -3708,7 +3708,7 @@ function prepareRequestPayload(req, opts = {}) {
       const type = fd.leave_type || '';
       const start = String(fd.start_date || '').slice(0, 16);
       const end = String(fd.end_date || '').slice(0, 16);
-      const days = fd.days != null && fd.days !== '' ? `${fd.days}日` : '';
+      const days = Number(fd.days) >= 0.5 ? `${fd.days}日` : '';
       const hours =
         fd.hours != null && fd.hours !== '' && Number(fd.hours) > 0
           ? `${fd.hours}小時`
